@@ -68,7 +68,7 @@ function initHub(){
   $('#hub').classList.add('hub-ready');if(initialized)return;initialized=true;
   const entries=$$('#hub .worlds-head,#hub .wcard,#hub .hub-contact');
   if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){entries.forEach(e=>e.classList.add('in'));return;}
-  const io=new IntersectionObserver(list=>list.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.05});entries.forEach(e=>io.observe(e));
+  const io=new IntersectionObserver(list=>list.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);if(e.target.classList.contains('wcard')){setTimeout(()=>{e.target.classList.add('glow');setTimeout(()=>e.target.classList.remove('glow'),850);},180);}}}),{threshold:.05});entries.forEach(e=>io.observe(e));
 }
 const WHATSAPP_NUMBER='905338481611';
 function formValue(form,name){return(form.elements[name]?.value||'').trim();}
