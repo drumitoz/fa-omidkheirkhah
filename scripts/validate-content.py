@@ -63,7 +63,7 @@ for name in ['index.html',*manifest]:
   if not path.path and path.fragment:
    assert path.fragment in page.ids or (name=='index.html' and re.fullmatch(r'kesifet-(all|dental|civil)',path.fragment)),(name,link)
   elif path.path:
-   assert (ROOT/path.path).exists(),(name,link)
+   assert (ROOT/path.path.lstrip("/")).exists(),(name,link)
  for t,a in page.tags:
   assert not any(k.startswith('on') for k in a),(name,t,'inline handler')
   if a.get('target')=='_blank':assert 'noopener' in a.get('rel',''),(name,a)
@@ -80,7 +80,10 @@ for name in ['index.html',*manifest]:
  assert len([t for t,a in page.tags if t=='h2'])>=7
  assert not re.search(r'\[\d+(?:,\d+)+\]',text),(name,'unrendered citations')
 urls=[el.text for el in ET.fromstring((ROOT/'sitemap.xml').read_text()).iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')]
-assert len(urls)==len(set(urls))==45
+expected_urls={'https://fa.omidkheirkhah.com/', 'https://fa.omidkheirkhah.com/latest.html', 'https://fa.omidkheirkhah.com/books/ai-from-understanding-to-building/'}
+expected_urls.update('https://fa.omidkheirkhah.com/'+name for name in manifest)
+expected_urls.update('https://fa.omidkheirkhah.com/'+str(path.relative_to(ROOT)) for path in (ROOT/'latest').glob('*.html'))
+assert len(urls)==len(set(urls)) and set(urls)==expected_urls
 assert all('https://fa.omidkheirkhah.com/'+s in urls for s in manifest)
 baseline='4d341262b4cb526bdac8885ce8d1e33e93f79441'
 names=subprocess.check_output(['git','ls-tree','-r','--name-only',baseline],cwd=ROOT,text=True).splitlines()
@@ -94,4 +97,4 @@ assert preserved==27
 for js in ['site.js','article.js']:
  subprocess.run(['node','--check',str(ROOT/js)],check=True,capture_output=True)
 subprocess.run(['git','diff','--check'],cwd=ROOT,check=True)
-print('PASS: 44 articles, 44 real article links, 45 sitemap URLs, 27 inactive articles preserved; HTML nesting, unique IDs, local assets, citations, metadata, accessible form labels and JS syntax.')
+print('PASS: 44 articles, 44 real article links, all active sitemap URLs, 27 inactive articles preserved; HTML nesting, unique IDs, local assets, citations, metadata, accessible form labels and JS syntax.')

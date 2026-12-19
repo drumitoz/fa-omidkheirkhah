@@ -8,7 +8,7 @@ function node(classes=[],cat,text=''){
  return {classList:{add:x=>values.add(x),remove:x=>values.delete(x),contains:x=>values.has(x),toggle(x,on){if(on)values.add(x);else values.delete(x);}},dataset:{cat},textContent:text,value:'',hidden:false,inert:false,attrs,events,setAttribute(k,v){attrs[k]=v;},removeAttribute(k){delete attrs[k];},addEventListener(k,fn){events[k]=fn;},focus(){this.focused=true;},querySelectorAll(){return[];}};
 }
 function setup(hash=''){
- const ids={},handlers={},sceneNames=['hub','kesifet','universiteler','benkimim','iletisim','dental','civil','lab','writing'];
+ const ids={},handlers={},sceneNames=['hub','kesifet','universiteler','benkimim','iletisim','dental','civil','lab','books'];
  for(const id of sceneNames){ids[id]=node(['scene']);ids[id].id=id;}
  for(const id of ['menuOverlay','menuBtn','menuClose','main-content','articleSearch','clearSearch','articleCount','noArticles','articlesTitle'])ids[id]=node();
  const nav=node(),body=node(),filters=['all','dental','civil'].map(c=>node([],c));
@@ -40,3 +40,6 @@ const form={id:'faContactForm',elements:{name:{value:' آزمایش & + '},email
 t.ctx.testForm=form;let url=new URL(vm.runInContext('buildWhatsAppURL(testForm)',t.ctx));assert.equal(url.origin,'https://wa.me');assert.equal(url.pathname,'/905338481611');let message=url.searchParams.get('text');assert(message.includes('نام: آزمایش & +'));assert(message.includes('خط اول\nخط دوم؟ & +'));assert(!message.includes('ایمیل:'));
 form.id='faUniversityForm';form.elements.email.value='test@example.invalid';form.elements.university={value:'EMU',selectedOptions:[{textContent:'EMU - دانشگاه مدیترانه شرقی'}]};form.elements.field={value:''};url=new URL(vm.runInContext('buildWhatsAppURL(testForm)',t.ctx));message=url.searchParams.get('text');assert(message.includes('دانشگاه: EMU'));assert(message.includes('رشته: مشخص نشده'));assert(message.includes('ایمیل: test@example.invalid'));
 console.log('PASS: deep links, retired routes, filters, Persian/Arabic search normalization, empty state, browser Back, menu/Escape/focus, and encoded WhatsApp drafts for both forms. No messages sent.');
+
+for(const route of ['#books','#writing']){t.location.hash=route;t.handlers.popstate();assert(t.ids.books.classList.contains('active'));}
+console.log('PASS: books route and legacy writing route.');

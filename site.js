@@ -35,7 +35,7 @@ function applyArticleCategory(cat='all'){
 }
 function readRoute(){
   const [path,query='']=location.hash.slice(1).split('?');const match=path.match(/^kesifet(?:-(all|dental|civil))?$/);
-  const id=match?'kesifet':path==='credentials'?'benkimim':path;const target=document.getElementById(id);
+  const id=match?'kesifet':path==='credentials'?'benkimim':path==='writing'?'books':path;const target=document.getElementById(id);
   return {id:target?.classList.contains('scene')?id:'hub',cat:match?.[1]||'all',q:new URLSearchParams(query).get('q')||''};
 }
 function setScene(id,{cat='all',q='',focus=false}={}){
@@ -43,7 +43,7 @@ function setScene(id,{cat='all',q='',focus=false}={}){
   currentScene=id;$$('.scene').forEach(s=>s.classList.toggle('active',s.id===id));closeMenu(false);
   if(id==='kesifet'){$('#articleSearch').value=q;applyArticleCategory(cat);}
   $$('.desktop-nav a').forEach(a=>{if(a.dataset.goto===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
-  document.title=({hub:'دکتر امید خیرخواه — دندان‌پزشک · نوآور · نویسنده',kesifet:'مقالات علمی | دکتر امید خیرخواه',universiteler:'تحصیل در قبرس شمالی | دکتر امید خیرخواه',iletisim:'تماس | دکتر امید خیرخواه',credentials:'سوابق و مدارک | دکتر امید خیرخواه',benkimim:'درباره من | دکتر امید خیرخواه',civil:'مهندسی عمران | دکتر امید خیرخواه',dental:'سلامت دهان | دکتر امید خیرخواه',lab:'نوآوری | دکتر امید خیرخواه',writing:'نوشته‌ها | دکتر امید خیرخواه'})[id];
+  document.title=({hub:'دکتر امید خیرخواه — دندان‌پزشک · نوآور · نویسنده',kesifet:'مقالات علمی | دکتر امید خیرخواه',universiteler:'تحصیل در قبرس شمالی | دکتر امید خیرخواه',iletisim:'تماس | دکتر امید خیرخواه',credentials:'سوابق و مدارک | دکتر امید خیرخواه',benkimim:'درباره من | دکتر امید خیرخواه',civil:'مهندسی عمران | دکتر امید خیرخواه',dental:'سلامت دهان | دکتر امید خیرخواه',lab:'نوآوری | دکتر امید خیرخواه',books:'کتاب‌ها | دکتر امید خیرخواه'})[id];
   if(id==='hub')initHub();
   window.scrollTo({top:0,behavior:'instant'});
   if(focus){const heading=document.querySelector('#'+id+' h1, #'+id+' h2');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}}
